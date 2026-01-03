@@ -19,6 +19,7 @@ public class WithExample {
     public static void main(String[] args) {
         WithExample example1 = new WithExample(1L, "test", 20);
         WithExample example2 = example1.withAge(22);
+        WithExample withExample = example1.withId(100L);
         //将原对象进行clone并设置age，返回false
         System.out.println(example1.equals(example2));
     }

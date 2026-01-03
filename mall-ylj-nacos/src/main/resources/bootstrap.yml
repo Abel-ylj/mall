@@ -1,0 +1,19 @@
+java:
+  1234:
+    name: yanglujian-bootstrap
+    age: nineninenine
+
+spring:
+  application:
+    name: mall-nacos-test
+  cloud:
+    nacos:
+      config:
+        server-addr: 127.0.0.1:8848
+        group: DEFAULT_GROUP
+        file-extension: yml
+        refresh-enabled: true
+        extension-configs:
+          - data-id: nacos_config_test-1.yml
+            group: DEFAULT_GROUP
+            refresh: true

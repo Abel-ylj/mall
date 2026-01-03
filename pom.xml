@@ -22,20 +22,23 @@
         <module>mall-tiny-02</module>
         <module>mall-tiny-03</module>
         <module>mall-tiny-04</module>
-        <module>mall-tiny-05</module>
-        <module>mall-tiny-06</module>
-        <module>mall-tiny-07</module>
+<!--        <module>mall-tiny-05</module>-->
+<!--        <module>mall-tiny-06</module>-->
+<!--        <module>mall-tiny-07</module>-->
         <module>mall-tiny-08</module>
         <module>mall-tiny</module>
         <module>mall-tiny-stream</module>
         <module>mall-tiny-docker</module>
         <module>mall-tiny-plus</module>
+        <module>mall-ylj-nacos</module>
     </modules>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.7.5</version>
+        <!-- 为了测试nacos 1.4.2       -->
+        <version>2.3.2.RELEASE</version>
+        <!--        <version>2.7.5</version>-->
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -63,7 +66,41 @@
         <logstash-logback.version>7.2</logstash-logback.version>
         <minio.version>8.4.5</minio.version>
         <jaxb-api.version>2.3.1</jaxb-api.version>
+
+
+        <!--  演示nacos组件使用  -->
+        <spring-cloud.version>Hoxton.SR8</spring-cloud.version>
+        <springboot.version>2.3.2.RELEASE</springboot.version>
+        <springcloudalibaba.version>2.2.5.RELEASE</springcloudalibaba.version>
     </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${springboot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.alibaba.cloud</groupId>
+                <artifactId>spring-cloud-alibaba-dependencies</artifactId>
+                <version>${springcloudalibaba.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <!--解决JDK 11 兼容性问题-->

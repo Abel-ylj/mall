@@ -35,6 +35,7 @@ public class DirectReceiver {
         receive(in, 1);
     }
 
+    /* 采用了spel，会取directQueue1 bean的name属性，运行时创建的队列名称是运行时创建的 */
     @RabbitListener(queues = "#{directQueue2.name}")
     public void receive2(String in){
         receive(in, 2);
